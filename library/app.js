@@ -6,7 +6,7 @@ const PUBLIC_KEY='sb_publishable_VSZUKxCNe42zmka9OFJePA_9T8CiACv';
 const MEDICINE_BUCKET='drmark-medicine-library';
 const LEVELS={OL:'O Level',AS:'AS Level',A2:'A2 Level'};
 const $=id=>document.getElementById(id);
-let currentRoute='home',currentLevel=null,catalog=null,catalogRequest=null,medicineSession=null,medicineGeneration=0;
+let currentRoute='home',currentLevel=null,catalog=null,catalogRequest=null,medicineSession=null,medicineGeneration=0,publicRenderGeneration=0;
 function setNotice(node,message,type=''){node.textContent=message;node.hidden=!message;node.className='notice'+(type?' '+type:'');}
 function routeFromHash(hash){const raw=String(hash||'').replace(/^#/,'').toLowerCase();return ['home','igcse','igcse-ol','igcse-as','igcse-a2','medicine'].includes(raw)?raw:'home';}
 function medicineCodeToEmail(code){const normalized=String(code||'').trim().toUpperCase();if(!/^MED-[A-Z0-9]{6,20}$/.test(normalized))throw Error('Enter a valid Medicine access code.');return normalized.toLowerCase()+'@medicine.drmark.local';}
@@ -44,16 +44,16 @@ async function loadCatalog(){
   return catalogRequest;
 }
 async function renderPublic(){
-  const level=currentLevel;if(!level)return;
+  const level=currentLevel,generation=++publicRenderGeneration;if(!level)return;
   const node=$('public-list');node.replaceChildren();$('level-heading').textContent=LEVELS[level]+' PDFs';
   setNotice($('public-status'),'Loading resources...');
   try{
-    const data=await loadCatalog();if(level!==currentLevel)return;
+    const data=await loadCatalog();if(level!==currentLevel||generation!==publicRenderGeneration)return;
     const term=$('public-search').value.trim().toLowerCase();
     const entries=data[level].filter(x=>[x.title,x.description,x.subject].some(v=>String(v||'').toLowerCase().includes(term)));
     for(const item of entries){const card=createPdfCard(item);if(card)node.append(card);}
     setNotice($('public-status'),entries.length?entries.length+' PDF resource'+(entries.length===1?'':'s')+' available.':data[level].length?'No PDFs match your search.':'No PDFs have been added to this level yet. Check back for new resources.');
-  }catch(e){if(level===currentLevel)setNotice($('public-status'),'Unable to load this section. Refresh the page and try again.','error');}
+  }catch(e){if(level===currentLevel&&generation===publicRenderGeneration)setNotice($('public-status'),'Unable to load this section. Refresh the page and try again.','error');}
 }
 function lockMedicine(message='Access is provided only to approved Medicine accounts.',error=false){
   medicineGeneration++;medicineSession=null;$('medicine-list').replaceChildren();$('medicine-content').hidden=true;$('medicine-login').hidden=false;
