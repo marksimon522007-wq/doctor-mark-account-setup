@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#0d0f13">
+  <meta name="description" content="DR Mark Educational Library: free Biology PDFs for O Level, AS and A2, and private Medicine study resources.">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self' https://jmheltndxoiyymglewxn.supabase.co; object-src 'none'; base-uri 'none'; form-action 'none';">
+  <link rel="icon" href="../portal/assets/k_chromosome.png" type="image/png">
+  <link rel="stylesheet" href="./style.css">
+  <title>DR Mark | Educational Library</title>
+</head>
+<body>
+  <header class="header">
+    <a class="brand" href="#home"><img src="../portal/assets/k_chromosome.png" width="42" height="42" alt=""><span><strong>DR MARK</strong><small>Educational Library</small></span></a>
+    <a class="portal" href="../portal/">Student portal <span aria-hidden="true">&nearr;</span></a>
+  </header>
+  <main class="main">
+    <section id="home" class="page">
+      <div class="hero">
+        <p class="eyebrow">LEARN. PRACTICE. PROGRESS.</p>
+        <h1>Your next step<br><span class="gold">starts here.</span></h1>
+        <p class="intro">Explore the learning resources for your course. Choose a section to get started.</p>
+      </div>
+      <div class="sections">
+        <a class="section-card" href="#medicine">
+          <div class="section-top"><span class="tag private">PRIVATE ACCESS</span><span aria-hidden="true" class="card-arrow">&nearr;</span></div>
+          <div class="section-icon" aria-hidden="true"><svg viewBox="0 0 40 40" fill="none"><path d="M12 5v10c0 6 3.5 10 8 10s8-4 8-10V5M9 5h6m10 0h6M20 25v3c0 4 3 7 7 7s7-3 7-7v-3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="34" cy="22" r="3" stroke="currentColor" stroke-width="2"/></svg></div>
+          <h2>Medicine</h2><p class="subtitle">Ain Shams</p>
+          <p>Protected study materials and PDFs for approved Medicine students.</p>
+          <span class="section-cta">Sign in with code &amp; password <span aria-hidden="true">&rarr;</span></span>
+        </a>
+        <a class="section-card public-card" href="#igcse">
+          <div class="section-top"><span class="tag public">FREE RESOURCES</span><span aria-hidden="true" class="card-arrow">&nearr;</span></div>
+          <div class="section-icon" aria-hidden="true"><svg viewBox="0 0 40 40" fill="none"><path d="M3 15 20 7l17 8-17 8L3 15Zm7 4v10c7 5 13 5 20 0V19m7-4v12" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <h2>IGCSE</h2><p class="subtitle">O Level &amp; A Level</p>
+          <p>Browse free PDFs for your level. No login or student account required.</p>
+          <div class="mini-levels" aria-hidden="true"><span>OL</span><span>AS</span><span>A2</span></div>
+          <span class="section-cta">Explore free PDFs <span aria-hidden="true">&rarr;</span></span>
+        </a>
+      </div>
+      <aside class="existing"><div><strong>Already a DR Mark student?</strong><p>Use your existing student portal for homework, deadlines and submissions.</p></div><a class="button secondary" href="../portal/">Open student portal &rarr;</a></aside>
+    </section>
+    <section id="igcse" class="page" hidden>
+      <a class="back" href="#home">&larr; Back to library</a>
+      <p class="eyebrow">FREE PDF LIBRARY</p><h1>IGCSE &amp; A Level</h1><p class="intro">Select your level to browse the available resources.</p>
+      <nav class="levels" aria-label="Study level">
+        <a href="#igcse-ol" data-level="OL"><strong>OL</strong><span>O Level</span></a>
+        <a href="#igcse-as" data-level="AS"><strong>AS</strong><span>AS Level</span></a>
+        <a href="#igcse-a2" data-level="A2"><strong>A2</strong><span>A2 Level</span></a>
+      </nav>
+      <div id="public-resources" hidden>
+        <div class="list-heading"><div><p class="eyebrow">PDF RESOURCES</p><h2 id="level-heading"></h2></div><label class="search-label" for="public-search">Search resources<input id="public-search" type="search" placeholder="Search PDFs..." autocomplete="off"></label></div>
+        <p id="public-status" class="notice" role="status">Loading resources...</p>
+        <div id="public-list" class="pdf-list"></div>
+      </div>
+      <p id="igcse-choose" class="notice">Choose OL, AS or A2 above to see that section.</p>
+    </section>
+    <section id="medicine" class="page" hidden>
+      <a class="back" href="#home">&larr; Back to library</a>
+      <p class="eyebrow">AIN SHAMS &middot; PRIVATE LIBRARY</p><h1>Medicine</h1>
+      <div id="medicine-login" class="login-card">
+        <span class="tag private">RESTRICTED ACCESS</span>
+        <h2>Welcome, future doctor.</h2>
+        <p>Enter your separate Medicine library code and password. Your IGCSE or homework portal login does not grant access to this section.</p>
+        <form id="medicine-form" autocomplete="on" method="post">
+          <label for="medicine-code">Medicine access code</label>
+          <input id="medicine-code" type="text" placeholder="MED-XXXXXXXX" autocomplete="username" autocapitalize="characters" required maxlength="24">
+          <label for="medicine-password">Password</label>
+          <input id="medicine-password" type="password" autocomplete="current-password" required maxlength="256">
+          <button id="medicine-submit" type="submit" class="button primary" disabled>Unlock Medicine library</button>
+        </form>
+        <p id="medicine-message" role="status" aria-live="polite" class="notice">Access is provided only to approved Medicine accounts.</p>
+        <p class="small">Need access? Contact DR Mark. The login is separate from the student portal.</p>
+      </div>
+      <div id="medicine-content" hidden>
+        <div class="list-heading"><div><p class="eyebrow">AUTHORIZED ACCESS</p><h2>Medicine resources</h2></div><button id="medicine-signout" type="button" class="button secondary">Lock library</button></div>
+        <p id="medicine-content-status" class="notice" role="status"></p>
+        <div id="medicine-list" class="pdf-list"></div>
+      </div>
+    </section>
+  </main>
+  <footer class="footer"><span>DR Mark &middot; Educational Library</span><span>Independent educational resources.</span><a href="../portal/">Student portal</a></footer>
+  <noscript><p class="noscript">Enable JavaScript to browse resources and sign in to Medicine.</p></noscript>
+  <script src="./app.js" defer></script>
+</body>
+</html>
