@@ -8,7 +8,9 @@
   <meta name="referrer" content="no-referrer">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self' https://jmheltndxoiyymglewxn.supabase.co; object-src 'none'; base-uri 'none'; form-action 'none';">
   <link rel="icon" href="../portal/assets/k_chromosome.png" type="image/png">
-  <link rel="stylesheet" href="./style.css?v=reader1">
+  <link rel="preload" href="../portal/assets/k_chromosome.png" as="image">
+  <link rel="stylesheet" href="./style.css?v=chromosome1">
+  <script src="./chromosome-motion.js?v=1"></script>
   <title>DR Mark | Educational Library</title>
 </head>
 <body>
@@ -18,10 +20,13 @@
   </header>
   <main class="main">
     <section id="home" class="page">
-      <div class="hero">
-        <p class="eyebrow">LEARN. PRACTICE. PROGRESS.</p>
-        <h1>Your next step<br><span class="gold">starts here.</span></h1>
-        <p class="intro">Explore the learning resources for your course. Choose a section to get started.</p>
+      <div class="hero library-hero">
+        <div class="hero-copy">
+          <p class="eyebrow">LEARN. PRACTICE. PROGRESS.</p>
+          <h1>Your next step<br><span class="gold">starts here.</span></h1>
+          <p class="intro">Explore the learning resources for your course. Choose a section to get started.</p>
+        </div>
+        <img class="hero-mark" src="../portal/assets/k_chromosome.png" alt="DR Mark golden chromosome" width="188" height="300">
       </div>
       <div class="sections">
         <a class="section-card" href="#medicine">
