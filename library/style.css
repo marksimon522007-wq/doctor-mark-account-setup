@@ -36,3 +36,12 @@ html.cm-boot::before{content:"";position:fixed;inset:0;z-index:2001;background:r
 @media(max-width:850px){#home .hero .cm-stage{flex-basis:192px;width:192px;height:260px;margin:-7px -15px}#home .hero .cm-fly{width:147px;height:237px}#home .hero .cm-orbit{width:185px;height:185px}#home .hero .cm-arrival-ring{width:180px;height:180px}#home .hero-mark{width:147px;height:237px;margin:0 10px}}
 @media(max-width:520px){#home .library-hero{flex-direction:column;align-items:stretch;min-height:unset;gap:10px}#home .hero .cm-stage{align-self:center;flex-basis:auto;width:220px;height:210px;margin:-12px auto -22px}#home .hero .cm-fly{width:126px;height:203px}#home .hero .cm-orbit{width:180px;height:180px}#home .hero .cm-pedestal{height:45px;bottom:2px}#home .hero-mark{align-self:center;width:126px;height:203px;margin:0 auto -12px}}
 @media(prefers-reduced-motion:reduce){html.cm-boot::before{display:none}.cm-floating,.cm-orbit{animation:none!important}.cm-parallax{transition:none!important}}
+
+/* Shared public-library contact, including PDF reader pages. */
+.footer-contact{flex:0 0 100%;display:flex;justify-content:center;align-items:center;padding:20px 0 6px;margin-top:6px;border-top:1px solid #ffffff10}
+.footer .whatsapp-contact{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:12px 25px;min-height:48px;min-width:176px;border-radius:12px;background:#25d366;border:1px solid #25d366;color:#062510;font-size:15px;font-weight:800;line-height:1.25;text-decoration:none;box-shadow:0 6px 20px #25d36615;transition:background .18s,border-color .18s,transform .18s}
+.footer .whatsapp-contact:hover{background:#41e87d;border-color:#41e87d;color:#062510;transform:translateY(-2px)}
+.footer .whatsapp-contact:focus-visible{outline:3px solid #a7f5c5;outline-offset:4px}
+.footer .whatsapp-contact svg{flex:none}
+@media(max-width:520px){.footer-contact{padding-top:16px}.footer .whatsapp-contact{width:100%;max-width:340px}}
+@media(prefers-reduced-motion:reduce){.footer .whatsapp-contact{transition:none}.footer .whatsapp-contact:hover{transform:none}}
