@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#0d0f13">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; frame-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none';">
+  <link rel="icon" href="../portal/assets/k_chromosome.png" type="image/png">
+  <link rel="stylesheet" href="./style.css?v=reader1">
+  <title>DR Mark | PDF Reader</title>
+</head>
+<body class="reader-body">
+  <header class="header reader-header">
+    <a class="brand" href="./#home"><img src="../portal/assets/k_chromosome.png" width="42" height="42" alt=""><span><strong>DR MARK</strong><small>Educational Library</small></span></a>
+    <a class="portal" href="../portal/">Student portal</a>
+  </header>
+  <main class="reader-main">
+    <div class="reader-top">
+      <div class="reader-info">
+        <a id="reader-back" class="back" href="./#igcse">&larr; Back to resources</a>
+        <p id="reader-level" class="eyebrow">FREE PDF LIBRARY</p>
+        <h1 id="reader-title">PDF Reader</h1>
+        <p id="reader-details" class="reader-details">Loading resource...</p>
+      </div>
+      <div id="reader-actions" class="reader-actions" hidden>
+        <a id="reader-open" class="button secondary" target="_blank" rel="noopener noreferrer">Open full PDF &nearr;</a>
+        <a id="reader-download" class="button primary" download>Download original PDF &darr;</a>
+      </div>
+    </div>
+    <p id="reader-status" class="notice" role="status" aria-live="polite">Loading resource...</p>
+    <div id="reader-viewport" class="reader-viewport" hidden>
+      <iframe id="pdf-frame" title="Original PDF document" referrerpolicy="no-referrer" allowfullscreen></iframe>
+    </div>
+    <p id="reader-help" class="reader-help" hidden>Use your browser's PDF toolbar to navigate and zoom. If the document does not display on your device, choose Open full PDF or Download original PDF. Both open the unchanged file from this website.</p>
+  </main>
+  <footer class="footer reader-footer"><span>DR Mark &middot; Original-quality resources</span><a href="./#igcse">Back to IGCSE library</a></footer>
+  <noscript><p class="noscript">Enable JavaScript to select a document from the library.</p></noscript>
+  <script src="./reader.js?v=1" defer></script>
+</body>
+</html>

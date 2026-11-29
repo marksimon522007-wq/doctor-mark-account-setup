@@ -14,8 +14,8 @@ function validPublicUrl(value){
   try{
     if(typeof value!=='string'||!value.trim())return null;
     const url=new URL(value,location.href);
-    if(url.protocol!=='https:')return null;
-    if(url.origin===location.origin&&!url.pathname.startsWith(new URL('./',location.href).pathname))return null;
+    if(url.protocol!=='https:'||url.origin!==location.origin)return null;
+    if(!url.pathname.startsWith(new URL('./pdfs/',location.href).pathname)||!url.pathname.toLowerCase().endsWith('.pdf')||url.search)return null;
     return url.href;
   }catch{return null;}
 }
@@ -29,7 +29,7 @@ function createPdfCard(item,privateMode=false){
   if(privateMode){
     const button=document.createElement('button');button.type='button';button.className='button secondary';button.textContent='Download PDF';button.addEventListener('click',()=>downloadMedicine(item,button));card.append(button);
   }else{
-    const url=validPublicUrl(item.url);if(!url)return null;const link=document.createElement('a');link.className='button secondary';link.textContent='Open PDF ↗';link.href=url;link.target='_blank';link.rel='noopener noreferrer';card.append(link);
+    const url=validPublicUrl(item.url);if(!url||!item.id)return null;const link=document.createElement('a');link.className='button secondary';link.textContent='Read PDF →';link.href='./reader.html?doc='+encodeURIComponent(item.id);card.append(link);
   }
   return card;
 }
@@ -38,7 +38,7 @@ async function loadCatalog(){
   if(!catalogRequest)catalogRequest=fetch('./public-pdfs.json',{cache:'no-store',credentials:'omit'}).then(async res=>{
     if(!res.ok)throw Error('Library catalogue could not be loaded.');
     const data=await res.json();const clean={OL:[],AS:[],A2:[]};
-    for(const level of Object.keys(clean)){if(!Array.isArray(data[level]))throw Error('Invalid library catalogue.');clean[level]=data[level].filter(x=>x&&typeof x.title==='string'&&x.title.trim()&&validPublicUrl(x.url));}
+    for(const level of Object.keys(clean)){if(!Array.isArray(data[level]))throw Error('Invalid library catalogue.');clean[level]=data[level].filter(x=>x&&typeof x.title==='string'&&x.title.trim()&&typeof x.id==='string'&&/^[a-z0-9-]+$/.test(x.id)&&validPublicUrl(x.url));}
     catalog=clean;return catalog;
   }).catch(e=>{catalogRequest=null;throw e;});
   return catalogRequest;
@@ -51,7 +51,7 @@ async function renderPublic(){
     const data=await loadCatalog();if(level!==currentLevel||generation!==publicRenderGeneration)return;
     const term=$('public-search').value.trim().toLowerCase();
     const entries=data[level].filter(x=>[x.title,x.description,x.subject].some(v=>String(v||'').toLowerCase().includes(term)));
-    for(const item of entries){const card=createPdfCard(item);if(card)node.append(card);}
+    for(const group of ['Chapter notes','Question & Answer']){const items=entries.filter(item=>item.subject===group);if(!items.length)continue;const heading=document.createElement('h3');heading.className='resource-group-heading';heading.textContent=group+' ('+items.length+')';node.append(heading);for(const item of items){const card=createPdfCard(item);if(card)node.append(card);}}
     setNotice($('public-status'),entries.length?entries.length+' PDF resource'+(entries.length===1?'':'s')+' available.':data[level].length?'No PDFs match your search.':'No PDFs have been added to this level yet. Check back for new resources.');
   }catch(e){if(level===currentLevel&&generation===publicRenderGeneration)setNotice($('public-status'),'Unable to load this section. Refresh the page and try again.','error');}
 }
