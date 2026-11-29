@@ -1,0 +1,31 @@
+name: Stage approved public Biology PDFs
+on:
+  push:
+    branches: [drmark-pdf-stage-20261129]
+    paths:
+      - .github/workflows/stage-public-pdfs.yml
+      - .drmark-stage/**
+permissions:
+  contents: write
+jobs:
+  copy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          fetch-depth: 1
+          persist-credentials: true
+      - name: Download approved files and verify exact original bytes
+        run: python3 .drmark-stage/copy.py
+      - name: Commit verified assets to staging branch only
+        shell: bash
+        run: |
+          test "$GITHUB_REF_NAME" = "drmark-pdf-stage-20261129"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add library/pdfs/
+          git diff --cached --stat
+          git diff --cached --quiet && exit 0
+          git commit -m "Stage byte-identical public Biology PDFs"
+          git push origin "HEAD:refs/heads/drmark-pdf-stage-20261129"
