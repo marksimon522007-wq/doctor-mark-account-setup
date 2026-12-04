@@ -45,3 +45,17 @@ html.cm-boot::before{content:"";position:fixed;inset:0;z-index:2001;background:r
 .footer .whatsapp-contact svg{flex:none}
 @media(max-width:520px){.footer-contact{padding-top:16px}.footer .whatsapp-contact{width:100%;max-width:340px}}
 @media(prefers-reduced-motion:reduce){.footer .whatsapp-contact{transition:none}.footer .whatsapp-contact:hover{transform:none}}
+
+/* Standalone MCQ apps entry points: prominent on the homepage and every IGCSE level. */
+.mcq-apps-cta{display:flex;align-items:center;gap:18px;width:100%;max-width:570px;min-height:100px;margin:22px 0 10px;padding:17px 22px;border:1px solid #ffe2a9;border-radius:17px;background:linear-gradient(115deg,#f4dda8 0%,#dfb66c 62%,#c2944d 100%);color:#20180c;box-shadow:0 9px 28px #d3a55324;text-decoration:none;transition:transform .2s,box-shadow .2s,filter .2s}
+.mcq-apps-cta:hover{color:#20180c;transform:translateY(-2px);box-shadow:0 10px 34px #d3a55355;filter:brightness(1.045)}
+.mcq-apps-cta:focus-visible{outline:3px solid #fff1d0;outline-offset:5px}
+.mcq-apps-icon{display:grid;place-items:center;width:52px;height:52px;flex:0 0 52px;border-radius:13px;background:#30200e16;border:1px solid #36260c28}
+.mcq-apps-copy{min-width:0;flex:1;display:flex;flex-direction:column;gap:4px;line-height:1.22;text-align:left}
+.mcq-apps-copy strong{font-size:clamp(21px,2.6vw,29px);font-weight:850;letter-spacing:-.025em}
+.mcq-apps-copy small{font-size:13px;font-weight:650;color:#4b361a;line-height:1.4}
+.mcq-apps-arrow{flex:none}
+#igcse .mcq-apps-cta{max-width:none;margin:24px 0 30px}
+.pdf-level-label{margin:0 0 -18px}
+@media(max-width:520px){.mcq-apps-cta{padding:15px 14px;gap:12px;min-height:88px;margin:18px 0 4px;border-radius:14px}.mcq-apps-icon{width:43px;height:43px;flex-basis:43px}.mcq-apps-icon svg{width:25px;height:25px}.mcq-apps-copy strong{font-size:22px}.mcq-apps-copy small{font-size:12px}.mcq-apps-arrow{width:21px;height:21px}#igcse .mcq-apps-cta{margin:20px 0 28px}.pdf-level-label{margin-bottom:-12px}}
+@media(prefers-reduced-motion:reduce){.mcq-apps-cta{transition:none}.mcq-apps-cta:hover{transform:none}}
