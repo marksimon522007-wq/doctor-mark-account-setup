@@ -59,3 +59,14 @@ html.cm-boot::before{content:"";position:fixed;inset:0;z-index:2001;background:r
 .pdf-level-label{margin:0 0 -18px}
 @media(max-width:520px){.mcq-apps-cta{padding:15px 14px;gap:12px;min-height:88px;margin:18px 0 4px;border-radius:14px}.mcq-apps-icon{width:43px;height:43px;flex-basis:43px}.mcq-apps-icon svg{width:25px;height:25px}.mcq-apps-copy strong{font-size:22px}.mcq-apps-copy small{font-size:12px}.mcq-apps-arrow{width:21px;height:21px}#igcse .mcq-apps-cta{margin:20px 0 28px}.pdf-level-label{margin-bottom:-12px}}
 @media(prefers-reduced-motion:reduce){.mcq-apps-cta{transition:none}.mcq-apps-cta:hover{transform:none}}
+
+/* A2 resource availability: elegant gold lock treatments */
+.locked-card{position:relative;background:linear-gradient(130deg,#1b1b20,#14171d 75%);border-color:#393a40}
+.locked-card.premium-card{background:linear-gradient(130deg,#282216,#17191e 70%);border-color:#645335}
+.resource-lock{width:29px;height:29px;flex:0 0 29px;color:#a8a8ad;align-self:center}
+.premium-card .resource-lock,.premium-card .pdf-type{color:var(--gold2)}
+.locked-resource-info{flex:1;min-width:0}
+.locked-status{font-size:12px;font-weight:700;letter-spacing:.04em;color:var(--muted);padding:8px 15px;border:1px solid var(--line);border-radius:10px;white-space:nowrap;flex:none}
+.premium-enquiry{border-color:#9a7848;background:#2b2318;color:var(--gold2)}
+.premium-enquiry:hover{background:#3d3020}
+@media(max-width:660px){.locked-card{display:grid;grid-template-columns:29px minmax(0,1fr);align-items:center;column-gap:12px}.locked-card .button,.locked-card .locked-status{grid-column:2;justify-self:stretch;text-align:center}}

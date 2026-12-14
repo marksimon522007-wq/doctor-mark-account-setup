@@ -19,9 +19,40 @@ function validPublicUrl(value){
     return url.href;
   }catch{return null;}
 }
+
+function validParts(item){
+  if(!item||!Array.isArray(item.parts)||item.parts.length!==4||!Number.isSafeInteger(item.bytes)||item.bytes<=0||item.bytes>10000000||!(/^[a-f0-9]{64}$/).test(item.sha256||'')||!(/^(14-homeostasis|15-control-coordination)-qa\.pdf$/).test(item.filename||''))return null;
+  const base=item.filename.slice(0,-4);
+  try{
+    return item.parts.map((value,i)=>{
+      const url=new URL(value,location.href);
+      const expected=new URL('./pdfs/a2/'+base+'.part'+(i+1)+'.bin',location.href);
+      if(url.protocol!=='https:'||url.href!==expected.href)throw Error('Invalid PDF part');
+      return url.href;
+    });
+  }catch{return null;}
+}
+function createLockedCard(item){
+  const card=document.createElement('article');card.className='pdf-card locked-card'+(item.premium?' premium-card':'');
+  const icon=document.createElementNS('http://www.w3.org/2000/svg','svg');icon.setAttribute('viewBox','0 0 24 24');icon.setAttribute('aria-hidden','true');icon.setAttribute('class','resource-lock');icon.setAttribute('fill','none');icon.setAttribute('stroke','currentColor');icon.setAttribute('stroke-width','1.7');icon.setAttribute('stroke-linecap','round');icon.setAttribute('stroke-linejoin','round');
+  const body=document.createElementNS('http://www.w3.org/2000/svg','rect');body.setAttribute('x','4');body.setAttribute('y','10');body.setAttribute('width','16');body.setAttribute('height','11');body.setAttribute('rx','2');icon.append(body);
+  const shackle=document.createElementNS('http://www.w3.org/2000/svg','path');shackle.setAttribute('d','M8 10V7a4 4 0 0 1 8 0v3M12 14v3');icon.append(shackle);
+  const content=document.createElement('div');content.className='locked-resource-info';
+  const label=document.createElement('span');label.className='pdf-type';label.textContent=item.premium?'PREMIUM NOTES · LOCKED':'FREE Q&A · NOT YET RELEASED';
+  const title=document.createElement('h3');title.textContent=item.title;
+  const description=document.createElement('p');description.textContent=item.description;
+  content.append(label,title,description);card.append(icon,content);
+  if(item.premium){
+    const enquiry=document.createElement('a');enquiry.className='button secondary premium-enquiry';enquiry.href='https://wa.me/201212017329?text='+encodeURIComponent('Hello Dr Mark, I would like to enquire about pricing and access to the A2 Biology notes: '+item.title+'.');enquiry.target='_blank';enquiry.rel='noopener noreferrer';enquiry.textContent='Enquire on WhatsApp';card.append(enquiry);
+  }else{
+    const status=document.createElement('span');status.className='locked-status';status.textContent='Locked';card.append(status);
+  }
+  return card;
+}
 function createPdfCard(item,privateMode=false){
+  if(!privateMode&&item.locked)return createLockedCard(item);
   const card=document.createElement('article');card.className='pdf-card';
-  const info=document.createElement('div');const label=document.createElement('span');label.className='pdf-type';label.textContent='PDF'+(item.module||item.subject?' · '+(item.module||item.subject):'');
+  const info=document.createElement('div');const label=document.createElement('span');label.className='pdf-type';label.textContent='PDF'+(item.module||item.subject?' · '+(item.module||item.subject):'')+(!privateMode&&item.free?' · FREE':'');
   const title=document.createElement('h3');title.textContent=item.title;
   info.append(label,title);if(item.description){const desc=document.createElement('p');desc.textContent=item.description;info.append(desc);}
   if(item.size){const size=document.createElement('p');size.textContent=String(item.size);info.append(size);}
@@ -29,7 +60,7 @@ function createPdfCard(item,privateMode=false){
   if(privateMode){
     const button=document.createElement('button');button.type='button';button.className='button secondary';button.textContent='Download PDF';button.addEventListener('click',()=>downloadMedicine(item,button));card.append(button);
   }else{
-    const url=validPublicUrl(item.url);if(!url||!item.id)return null;const link=document.createElement('a');link.className='button secondary';link.textContent='Read PDF →';link.href='./reader.html?doc='+encodeURIComponent(item.id);card.append(link);
+    const url=validPublicUrl(item.url);if((!url&&!validParts(item))||!item.id)return null;const link=document.createElement('a');link.className='button secondary';link.textContent='Read PDF →';link.href='./reader.html?doc='+encodeURIComponent(item.id);card.append(link);
   }
   return card;
 }
@@ -38,7 +69,7 @@ async function loadCatalog(){
   if(!catalogRequest)catalogRequest=fetch('./public-pdfs.json',{cache:'no-store',credentials:'omit'}).then(async res=>{
     if(!res.ok)throw Error('Library catalogue could not be loaded.');
     const data=await res.json();const clean={OL:[],AS:[],A2:[]};
-    for(const level of Object.keys(clean)){if(!Array.isArray(data[level]))throw Error('Invalid library catalogue.');clean[level]=data[level].filter(x=>x&&typeof x.title==='string'&&x.title.trim()&&typeof x.id==='string'&&/^[a-z0-9-]+$/.test(x.id)&&validPublicUrl(x.url));}
+    for(const level of Object.keys(clean)){if(!Array.isArray(data[level]))throw Error('Invalid library catalogue.');clean[level]=data[level].filter(x=>x&&typeof x.title==='string'&&x.title.trim()&&typeof x.id==='string'&&/^[a-z0-9-]+$/.test(x.id)&&((level==='A2'&&x.locked===true&&((x.premium===true&&x.subject==='Chapter notes')||(x.free===true&&x.subject==='Question & Answer'))&&!x.url&&!x.parts)||(!x.locked&&(validPublicUrl(x.url)||(level==='A2'&&validParts(x))))));}
     catalog=clean;return catalog;
   }).catch(e=>{catalogRequest=null;throw e;});
   return catalogRequest;
@@ -51,8 +82,9 @@ async function renderPublic(){
     const data=await loadCatalog();if(level!==currentLevel||generation!==publicRenderGeneration)return;
     const term=$('public-search').value.trim().toLowerCase();
     const entries=data[level].filter(x=>[x.title,x.description,x.subject].some(v=>String(v||'').toLowerCase().includes(term)));
-    for(const group of ['Chapter notes','Question & Answer']){const items=entries.filter(item=>item.subject===group);if(!items.length)continue;const heading=document.createElement('h3');heading.className='resource-group-heading';heading.textContent=group+' ('+items.length+')';node.append(heading);for(const item of items){const card=createPdfCard(item);if(card)node.append(card);}}
-    setNotice($('public-status'),entries.length?entries.length+' PDF resource'+(entries.length===1?'':'s')+' available.':data[level].length?'No PDFs match your search.':'No PDFs have been added to this level yet. Check back for new resources.');
+    for(const group of ['Chapter notes','Question & Answer']){const items=entries.filter(item=>item.subject===group);if(!items.length)continue;const heading=document.createElement('h3');heading.className='resource-group-heading';heading.textContent=level==='A2'?group+' ('+items.filter(x=>!x.locked).length+' available · '+items.filter(x=>x.locked).length+(group==='Chapter notes'?' premium)':' locked)'):group+' ('+items.length+')';node.append(heading);for(const item of items){const card=createPdfCard(item);if(card)node.append(card);}}
+    const available=entries.filter(x=>!x.locked).length,locked=entries.length-available;
+    setNotice($('public-status'),entries.length?(level==='A2'?available+' PDFs available · '+locked+' locked. Question & Answer resources are free. Premium chapter notes are available by enquiry.':available+' PDF resource'+(available===1?'':'s')+' available.'):data[level].length?'No PDFs match your search.':'No PDFs have been added to this level yet. Check back for new resources.');
   }catch(e){if(level===currentLevel&&generation===publicRenderGeneration)setNotice($('public-status'),'Unable to load this section. Refresh the page and try again.','error');}
 }
 function lockMedicine(message='Access is provided only to approved Medicine accounts.',error=false){
